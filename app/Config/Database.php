@@ -22,18 +22,19 @@ class Database extends Config
     /**
      * The default database connection.
      *
-     * Os mesmos dados valem no XAMPP (localhost) e no servidor da sala
-     * (192.168.51.20): nos dois o banco fica em "localhost" com o
-     * usuário a28305. Assim a pasta pode ser enviada sem alterar nada.
+     * O usuário, a senha e o nome do banco ficam no arquivo .env, que não
+     * vai para o GitHub (copie o arquivo env para .env e preencha as linhas
+     * database.default.*). No XAMPP e no servidor da sala é só criar o .env
+     * com os dados de cada lugar.
      *
      * @var array<string, mixed>
      */
     public array $default = [
         'DSN'          => '',
         'hostname'     => 'localhost',
-        'username'     => 'a28305',
-        'password'     => '123456',
-        'database'     => 'a28305',
+        'username'     => '',
+        'password'     => '',
+        'database'     => '',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,

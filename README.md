@@ -49,6 +49,9 @@ e, por último, login e painel administrativo com o CodeIgniter Shield.
    database.default.DBDriver = MySQLi
    ```
 
+   O usuário e a senha do banco ficam só no `.env`, que não vai para o GitHub.
+   No servidor da faculdade é preciso criar esse arquivo também.
+
 3. Crie as tabelas (a tabela `Conteudo` e as tabelas do Shield):
 
    ```
