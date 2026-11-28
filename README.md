@@ -1,69 +1,138 @@
-# CodeIgniter 4 Application Starter
+# Site pessoal com CodeIgniter 4
 
-## What is CodeIgniter?
+Site pessoal que fiz na disciplina de desenvolvimento web do curso de Análise e
+Desenvolvimento de Sistemas da UNIVIÇOSA. Ele foi crescendo aula por aula: começou
+com rotas e views, depois ganhou banco de dados, layout com menu, versão em inglês
+e, por último, login e painel administrativo com o CodeIgniter Shield.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## O que o site tem
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+- Páginas de Início, Projetos, Certificações, Publicações, Blog, CV e Contato
+- Versão em português e em inglês (`/pt/...` e `/en/...`), com botão para trocar
+  o idioma em qualquer página
+- Lateral com foto, descrição e links para as minhas redes, igual em todas as páginas
+- Tema claro e escuro
+- Login, cadastro e logout com o Shield
+- Painel administrativo (só para quem está no grupo `admin`) para editar o texto
+  das seções Projetos, Certificações, Publicações e Blog
+- Tela de usuários no painel, com cadastro de novos usuários (precisa da permissão
+  `users.create`)
+- Endereços antigos (`/projetos`, `/blog`, `/cv`...) redirecionam para a versão em
+  português, para nenhum link antigo quebrar
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Tecnologias
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+- PHP 8.2 ou mais novo
+- CodeIgniter 4.7
+- CodeIgniter Shield (autenticação, grupos e permissões)
+- MySQL / MariaDB
+- HTML, CSS e Font Awesome
 
-## Installation & updates
+## Como rodar no computador
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+1. Instale as dependências:
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+   ```
+   composer install
+   ```
 
-## Setup
+2. Copie o arquivo `env` para `.env` e preencha a parte do banco:
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+   ```
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
 
-## Important Change with index.php
+   database.default.hostname = localhost
+   database.default.database = nome_do_banco
+   database.default.username = root
+   database.default.password =
+   database.default.DBDriver = MySQLi
+   ```
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+3. Crie as tabelas (a tabela `Conteudo` e as tabelas do Shield):
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+   ```
+   php spark migrate --all
+   ```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+4. Coloque os textos iniciais do site:
 
-## Repository Management
+   ```
+   php spark db:seed ConteudoInicial
+   ```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+5. Suba o servidor e abra http://localhost:8080:
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+   ```
+   php spark serve
+   ```
 
-## Server Requirements
+Para usar o painel, crie uma conta em `/register` e depois coloque essa conta no
+grupo admin. O seeder `PromoverAdministrador` faz isso pelo e-mail que está
+dentro dele (troque pelo e-mail da sua conta antes de rodar):
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+```
+php spark db:seed PromoverAdministrador
+```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+## Banco de dados sem o spark
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+Se for usar o phpMyAdmin em vez das migrations, os scripts estão na pasta
+`database/`:
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+| Arquivo | Para que serve |
+|---------|----------------|
+| `banco.sql` | cria a tabela `Conteudo` com os primeiros registros |
+| `conteudos.sql` | coloca os textos de cada seção do site na tabela `Conteudo` |
+| `shield.sql` | cria as tabelas do Shield (usuários, grupos, logins) |
+| `a28305.sql` | cópia do banco que usei no servidor da faculdade |
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## Rotas principais
+
+| Endereço | O que abre | Precisa de login |
+|----------|------------|------------------|
+| `/` | redireciona para `/pt` | não |
+| `/{pt ou en}` | página inicial | não |
+| `/{pt ou en}/projetos`, `/certificacoes`, `/publicacoes`, `/blog`, `/cv`, `/contato` | páginas do site | não |
+| `/login`, `/register` | login e cadastro (Shield) | não |
+| `/conteudos` | lista dos conteúdos do banco | sim |
+| `/admin` | painel administrativo | sim, grupo admin |
+| `/admin/projetos`, `/admin/certificacoes`, `/admin/publicacoes`, `/admin/blog` | edição de cada seção | sim, grupo admin |
+| `/admin/usuarios` | lista e cadastro de usuários | sim, grupo admin |
+
+## Estrutura
+
+```
+app/
+├── Config/Routes.php          rotas do site, do painel e do Shield
+├── Controllers/
+│   ├── ConteudoController.php páginas do site e edição de conteúdo
+│   └── Admin/                 painel e usuários
+├── Database/
+│   ├── Migrations/            criação da tabela Conteudo
+│   └── Seeds/                 textos iniciais e promoção para admin
+├── Language/pt e en/          textos do site nos dois idiomas
+├── Models/ConteudoModel.php   tabela Conteudo
+└── Views/
+    ├── layout/                layout do site (menu, lateral e rodapé) e do painel
+    ├── admin/                 telas do painel
+    └── conteudo/              listar e editar conteúdo
+database/                      scripts SQL para o phpMyAdmin
+public/                        index.php, CSS e imagens (é a pasta que o servidor deve abrir)
+```
+
+## Testes
+
+```
+composer test
+```
+
+## Autora
+
+Rhayane de Freitas Eloi, estudante de Análise e Desenvolvimento de Sistemas na
+UNIVIÇOSA.
+
+- GitHub: [devrhayaneads-maker](https://github.com/devrhayaneads-maker)
+- LinkedIn: [Rhayane Freitas](https://www.linkedin.com/in/rhayane-freitas-95297a3a5/)
+
+O projeto usa o CodeIgniter 4, que tem licença MIT (arquivo `LICENSE`).
