@@ -44,7 +44,7 @@ CREATE TABLE `conteudo` (
 
 LOCK TABLES `conteudo` WRITE;
 /*!40000 ALTER TABLE `conteudo` DISABLE KEYS */;
-INSERT INTO `conteudo` VALUES (1,'Bem-vindo','Está é minha Página'),(2,'Contato','E-mail: devrhayaneads@gmail.com |Telefone: (31)997526486 | Viçosa/MG');
+INSERT INTO `conteudo` VALUES (1,'Bem-vindo','Está é minha Página'),(2,'Contato','E-mail: devrhayaneads@gmail.com | Viçosa/MG');
 /*!40000 ALTER TABLE `conteudo` ENABLE KEYS */;
 UNLOCK TABLES;
 
