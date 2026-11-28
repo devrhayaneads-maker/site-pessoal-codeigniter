@@ -34,7 +34,7 @@
         <div class="rodape-interno">
             <ul class="rodape-seguir">
                 <li><strong><?= lang('Site.seguir') ?>:</strong></li>
-                <li><a href="https://github.com/seu-usuario" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a></li>
+                <li><a href="https://github.com/devrhayaneads-maker" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></li>
             </ul>
             <p class="rodape-copyright">
                 &copy; <?= date('Y') ?> Rhayane Freitas, <?= lang('Site.feitoCom') ?>

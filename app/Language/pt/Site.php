@@ -12,8 +12,8 @@ return [
     'trocarTema'        => 'Trocar tema',
 
     // Lateral
-    'descricao' => "Tecnóloga em ADS
-Estudante de Desenvolvimento de Sistemas",
+    'descricao' => "Desenvolvedora Back-end
+Estudante de Análise e Desenvolvimento de Sistemas",
     'frase'     => 'Disciplina hoje, resultados sempre.',
 
     // Rodapé

@@ -8,7 +8,6 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 
 class ConteudoController extends BaseController
 {
-    // Em app/Controllers/BaseController.php (ou dentro do seu Controller específico)
     protected $helpers = ['url', 'form'];
 
     // Dados da lateral (foto, nome e links), que aparece em todas as páginas
@@ -20,11 +19,10 @@ class ConteudoController extends BaseController
             'frase'     => lang('Site.frase'),
             'foto'      => 'assets/img/foto.jpg',
             'links'     => [
-                ['icone' => 'fa-solid fa-envelope',  'texto' => 'E-mail',    'url' => 'mailto:rhayane.freitas.ads@gmail.com'],
-                ['icone' => 'fa-brands fa-github',   'texto' => 'GitHub',    'url' => 'https://github.com/rhayane-freitas'],
-                ['icone' => 'fa-brands fa-linkedin', 'texto' => 'LinkedIn',  'url' => 'https://www.linkedin.com/in/rhayane-freitas'],
-                ['icone' => 'fa-brands fa-instagram','texto' => 'Instagram', 'url' => 'https://www.instagram.com/rhayane.freitas'],
-                ['icone' => 'fa-brands fa-youtube',  'texto' => 'YouTube',   'url' => 'https://www.youtube.com/@rhayane-freitas'],
+                ['icone' => 'fa-solid fa-envelope',  'texto' => 'E-mail',    'url' => 'mailto:devrhayaneads@gmail.com'],
+                ['icone' => 'fa-brands fa-github',   'texto' => 'GitHub',    'url' => 'https://github.com/devrhayaneads-maker'],
+                ['icone' => 'fa-brands fa-linkedin', 'texto' => 'LinkedIn',  'url' => 'https://www.linkedin.com/in/rhayane-freitas-95297a3a5'],
+                ['icone' => 'fa-brands fa-instagram','texto' => 'Instagram', 'url' => 'https://www.instagram.com/rhayanedev'],
             ],
         ];
     }

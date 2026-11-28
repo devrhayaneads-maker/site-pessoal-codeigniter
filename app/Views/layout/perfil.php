@@ -11,7 +11,7 @@
     <ul class="perfil-links">
         <?php foreach ($perfil['links'] as $link): ?>
             <li>
-                <a href="<?= esc($link['url']) ?>" target="_blank">
+                <a href="<?= esc($link['url']) ?>" target="_blank" rel="noopener">
                     <i class="<?= esc($link['icone']) ?>"></i><?= esc($link['texto']) ?>
                 </a>
             </li>

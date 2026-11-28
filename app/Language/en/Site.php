@@ -12,8 +12,8 @@ return [
     'trocarTema'        => 'Toggle theme',
 
     // Lateral
-    'descricao' => "Systems Analysis and Development Technologist
-Systems Development Student",
+    'descricao' => "Back-end Developer
+Systems Analysis and Development Student",
     'frase'     => 'Discipline today, results always.',
 
     // Rodapé
