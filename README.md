@@ -1,6 +1,6 @@
 # Site pessoal com CodeIgniter 4
 
-Site pessoal que fiz na disciplina de desenvolvimento web do curso de Análise e
+Projeto acadêmico. Site pessoal que fiz na disciplina de desenvolvimento web do curso de Análise e
 Desenvolvimento de Sistemas da UNIVIÇOSA. Ele foi crescendo aula por aula: começou
 com rotas e views, depois ganhou banco de dados, layout com menu, versão em inglês
 e, por último, login e painel administrativo com o CodeIgniter Shield.
@@ -98,10 +98,11 @@ Se for usar o phpMyAdmin em vez das migrations, os scripts estão na pasta
 | `/{pt ou en}` | página inicial | não |
 | `/{pt ou en}/projetos`, `/certificacoes`, `/publicacoes`, `/blog`, `/cv`, `/contato` | páginas do site | não |
 | `/login`, `/register` | login e cadastro (Shield) | não |
-| `/conteudos` | lista dos conteúdos do banco | sim |
+| `/conteudos`, `/conteudos/editar/{id}` | lista e edição dos conteúdos do banco | sim |
 | `/admin` | painel administrativo | sim, grupo admin |
 | `/admin/projetos`, `/admin/certificacoes`, `/admin/publicacoes`, `/admin/blog` | edição de cada seção | sim, grupo admin |
-| `/admin/usuarios` | lista e cadastro de usuários | sim, grupo admin |
+| `/admin/usuarios` | lista de usuários | sim, grupo admin |
+| `POST /usuarios` | cadastro de usuário | sim, permissão `users.create` |
 
 ## Estrutura
 
@@ -129,6 +130,9 @@ public/                        index.php, CSS e imagens (é a pasta que o servid
 ```
 composer test
 ```
+
+São os testes de exemplo do CodeIgniter. Os dois que usam banco precisam da
+extensão `sqlite3` do PHP ligada.
 
 ## Autora
 
